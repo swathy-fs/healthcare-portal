@@ -1,0 +1,32 @@
+HEALTHCARE CONSULTATION PORTAL - SETUP
+
+This ZIP contains the React frontend and Django backend source code. The Python virtual environment and node_modules are intentionally excluded; reinstall dependencies on your computer.
+
+1) BACKEND
+Open PowerShell in healthcare-backend and activate your existing virtual environment if you still have it:
+  .\env\Scripts\Activate.ps1
+Install packages if needed (use the requirements from your existing environment/project).
+Set your local MySQL password for this PowerShell session:
+  $env:DB_PASSWORD = "YOUR_MYSQL_PASSWORD"
+Set a private Django secret key (replace the example):
+  $env:DJANGO_SECRET_KEY = "YOUR_PRIVATE_SECRET_KEY"
+Run:
+  python manage.py migrate
+  python manage.py runserver
+
+The backend expects a MySQL database named healthcare_db and a MySQL user named root on localhost:3306. Create the database first if it does not exist.
+
+2) FRONTEND
+Open a second terminal in healthcare-portal and run:
+  npm install
+  npm run dev
+The Axios base URL is http://127.0.0.1:8000/api/ and Django CORS currently allows http://localhost:5173.
+
+3) BOOKING FLOW
+Patient registers, logs in, searches for a doctor, opens the doctor details, and selects Book Appointment. The appointment form sends patient ID, doctor ID, problem, days, start_time and end_time to POST /api/appointments/. Appointment history reads GET /api/patient/appointments/ and cancellation uses PATCH /api/appointments/<id>/cancel/. The doctor dashboard reads GET /api/doctor/appointments/ and updates status with PATCH /api/doctor/appointments/<id>/status/.
+
+SECURITY
+Do not share your real database password or production secret key. The previous hard-coded database password and Django secret key have been removed from this package. The fallback secret in settings.py is for local development only.
+
+NOTE
+The frontend source was reviewed and the incorrect Appointment.jsx page was replaced with the booking form. This environment could not complete npm ci/build, so please run npm install and npm run build locally to verify dependencies and compilation.
